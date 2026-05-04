@@ -1,0 +1,156 @@
+1. Display Name of the salesperson, customer name and amount of sales.
+
+2. List employee name and name of managers.
+mysql> SELECT e.ename AS employee, m.ename AS manager FROM emp e LEFT JOIN emp m ON e.mgr=m.empno;
++----------+---------+
+| employee | manager |
++----------+---------+
+| Mannu    | SCOTT   |
+| GITA     | GRASS   |
+| VRUSHALI | GRASS   |
+| SHARMIN  | GRASS   |
+| BANDISH  | GRASS   |
+| SMITH    | FORD    |
+| AARAV    | FORD    |
+| THOMAS   | GRASS   |
+| ALLEN    | BLAKE   |
+| WARD     | BLAKE   |
+| JONES    | KING    |
+| MARTIN   | BLAKE   |
+| BLAKE    | KING    |
+| CLARK    | KING    |
+| SCOTT    | JONES   |
+| KING     | NULL    |
+| FRED     | KING    |
+| TURNER   | BLAKE   |
+| ADAMS    | SCOTT   |
+| Ruhan    | Ruhan   |
+| Neel     | KING    |
+| JAMES    | BLAKE   |
+| FORD     | JONES   |
+| HOFFMAN  | JONES   |
+| GRASS    | HOFFMAN |
+| MILLER   | CLARK   |
+| AARUSH   | FORD    |
+| ALEX     | BLAKE   |
+| NATASHA  | GRASS   |
+| SANGITA  | GRASS   |
+| SUPRIYA  | GRASS   |
++----------+---------+
+31 rows in set (0.00 sec)
+
+mysql>
+
+3. Display details of all departments and the corresponding employees
+mysql> SELECT d.dname, e.ename FROM dept d LEFT JOIN emp e ON d.deptno=e.deptno;
++------------+----------+
+| dname      | ename    |
++------------+----------+
+| ACCOUNTING | Mannu    |
+| ACCOUNTING | AARAV    |
+| ACCOUNTING | THOMAS   |
+| ACCOUNTING | CLARK    |
+| ACCOUNTING | KING     |
+| ACCOUNTING | MILLER   |
+| RESEARCH   | SHARMIN  |
+| RESEARCH   | BANDISH  |
+| RESEARCH   | SMITH    |
+| RESEARCH   | JONES    |
+| RESEARCH   | SCOTT    |
+| RESEARCH   | FRED     |
+| RESEARCH   | ADAMS    |
+| RESEARCH   | FORD     |
+| SALES      | GITA     |
+| SALES      | ALLEN    |
+| SALES      | WARD     |
+| SALES      | MARTIN   |
+| SALES      | BLAKE    |
+| SALES      | TURNER   |
+| SALES      | JAMES    |
+| SALES      | HOFFMAN  |
+| SALES      | GRASS    |
+| SALES      | AARUSH   |
+| SALES      | ALEX     |
+| SALES      | NATASHA  |
+| OPERATIONS | NULL     |
+| HR         | VRUSHALI |
+| HR         | SANGITA  |
+| HR         | SUPRIYA  |
+| IT         | Ruhan    |
+| IT         | Neel     |
++------------+----------+
+32 rows in set (0.00 sec)
+
+mysql>
+
+
+4. Display all customer names with their order details (order number and ship date)
+for the orders shipped in 1987.
+
+
+5. Display salesman names and names of customers they are dealing with.
+6. Display salesman who did not earn commission, with customer names whom they
+are dealing with.
+7. Display salesman names, salary, commission and their salary grades.
+mysql> SELECT e.ename, e.sal, e.comm, g.grade FROM emp e JOIN salgrade g ON e.sal BETWEEN g.losal AND g.hisal;
++----------+------+------+-------+
+| ename    | sal  | comm | grade |
++----------+------+------+-------+
+| GITA     | 1750 | NULL |     3 |
+| VRUSHALI | 1750 | NULL |     3 |
+| SHARMIN  | 1750 | NULL |     3 |
+| BANDISH  | 1750 | NULL |     3 |
+| SMITH    |  800 | NULL |     1 |
+| AARAV    | 3350 | NULL |     5 |
+| THOMAS   | 1750 | NULL |     3 |
+| ALLEN    | 1600 |  300 |     3 |
+| WARD     | 1250 |  500 |     2 |
+| JONES    | 2975 | NULL |     4 |
+| MARTIN   | 1250 | 1400 |     2 |
+| BLAKE    | 2850 | NULL |     4 |
+| CLARK    | 2450 | NULL |     4 |
+| SCOTT    | 3000 | NULL |     4 |
+| KING     | 5000 | NULL |     6 |
+| FRED     | 5000 | NULL |     6 |
+| TURNER   | 1500 |    0 |     3 |
+| ADAMS    | 1100 | NULL |     1 |
+| Ruhan    | 2000 | NULL |     3 |
+| Neel     | 1000 | NULL |     1 |
+| JAMES    |  950 | NULL |     1 |
+| FORD     | 3000 | NULL |     4 |
+| HOFFMAN  | 4150 | NULL |     6 |
+| GRASS    | 2575 | 2700 |     4 |
+| MILLER   | 1300 | 1300 |     2 |
+| AARUSH   | 1350 | 2700 |     2 |
+| ALEX     | 1250 |  500 |     2 |
+| NATASHA  | 1750 | NULL |     3 |
+| SANGITA  | 1750 | NULL |     3 |
+| SUPRIYA  | 1750 | NULL |     3 |
++----------+------+------+-------+
+30 rows in set (0.01 sec)
+
+mysql>
+
+8. Display all Tennis products and their price details (standard and minimum price).
+
+
+9. Display the products purchased by either JOCKSPORTS (customer number 100) or
+JUST TENNIS (customer number 103) or both of them.
+
+10.Display the department name, and salary of any employee whose salary and
+commission matches both the salary and commission of any employee in DALLAS.
+mysql> SELECT d.dname, e.sal FROM emp e JOIN dept d ON e.deptno=d.deptno WHERE (e.sal,e.comm) IN (SELECT e2.sal,e2.comm FROM emp e2 JOIN dept d2 ON e2.deptno=d2.deptno WHERE d2.loc='DALLAS');
+Empty set (0.01 sec)
+
+11. List out the common jobs in Research and Accounting Departments in ascending
+order.
+mysql> SELECT DISTINCT e1.job FROM emp e1 JOIN emp e2 ON e1.job=e2.job WHERE e1.deptno=(SELECT deptno FROM dept WHERE dname='RESEARCH') AND e2.deptno=(SELECT deptno FROM dept WHERE dname='ACCOUNTING') ORDER BY e1.job;
++---------+
+| job     |
++---------+
+| CLERK   |
+| MANAGER |
++---------+
+2 rows in set (0.00 sec)
+
+mysql>
